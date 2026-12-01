@@ -410,7 +410,8 @@ const MEDICATIONS = [
     sideEffects: ["Agranulocytosis (BLACK BOX)", "Metabolic syndrome", "Myocarditis (BLACK BOX)", "Sialorrhea", "Seizures (dose-dependent)", "Constipation (can be fatal)", "Sedation", "Orthostasis"],
     interactions: ["Cigarette smoking (CYP1A2 induction — reduces levels)", "Fluvoxamine (increases levels dramatically)", "Cimetidine", "Carbamazepine (avoid)", "Benzodiazepines"],
     safety: "FDA removed the clozapine REMS effective June 13, 2025. ANC monitoring remains clinically important for severe neutropenia risk; follow the current product label and local protocol. Myocarditis, severe constipation, seizures, and smoking-related level changes also require careful monitoring.",
-    dosing: "Start 12.5–25mg/day; titrate slowly; target 300–600mg/day", halfLife: "12 hours", pregnancy: "Category B",
+    dosing: "Start 12.5 mg once or twice daily; titrate gradually per product labeling. Check the label for dose reductions when restarting after an interruption.", halfLife: "12 hours", pregnancy: "See current labeling for pregnancy risks, including neonatal extrapyramidal or withdrawal symptoms with third-trimester exposure.",
+    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019758Orig1s107lbl.pdf",
   },
   {
     id: 21, name: "Buspirone", brand: "Buspar", class: "Azapirone (5-HT1A partial agonist)",
@@ -1068,27 +1069,18 @@ const MEDICATIONS = [
     labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217369s004lbl.pdf",
     labelReviewed: "2026-12-01",
   },
-  {
-    id: 96, name: "Brexanolone", brand: "Zulresso", class: "Neuroactive Steroid (GABA-A Positive Allosteric Modulator — IV)",
-    fdaUses: ["Postpartum depression"],
-    offLabel: [],
-    sideEffects: ["Excessive sedation / sudden loss of consciousness (BLACK BOX)", "Dizziness", "Dry mouth", "Flushing"],
-    interactions: ["CNS depressants — additive sedation", "Antidepressants — coadministered in trials"],
-    safety: "60-hour continuous IV infusion under REMS with continuous pulse oximetry and monitored setting — logistics limit use; zuranolone has largely superseded it clinically. Rapid response (by 60 hours) in severe PPD. A child must not be cared for solely by the patient during infusion.",
-    dosing: "60-hour IV infusion (titrated 30→90→30 mcg/kg/hr) in certified healthcare facility",
-    halfLife: "9 hours",
-    pregnancy: "For postpartum use",
-  },
+
   {
     id: 97, name: "Esketamine", brand: "Spravato", class: "NMDA Receptor Antagonist (Intranasal)",
-    fdaUses: ["Treatment-resistant depression (with oral antidepressant; monotherapy approved 2025)", "MDD with acute suicidal ideation or behavior (with oral antidepressant)"],
+    fdaUses: ["Treatment-resistant depression in adults, as monotherapy or with an oral antidepressant", "Depressive symptoms in adults with MDD and acute suicidal ideation or behavior, with an oral antidepressant"],
     offLabel: ["(Racemic IV ketamine used off-label for TRD outside REMS)"],
     sideEffects: ["Dissociation (transient, dose-day)", "Sedation", "Dizziness", "Increased blood pressure (peaks ~40 min)", "Nausea", "Bladder symptoms with chronic heavy exposure (from ketamine literature)"],
     interactions: ["CNS depressants — additive sedation", "Stimulants/MAOIs — BP elevation", "Avoid food 2h / liquids 30 min before (nausea)"],
-    safety: "REMS program: administered in certified clinic, observed 2 hours, no driving until next day after restful sleep. Contraindicated: aneurysmal vascular disease, AVM, intracerebral hemorrhage history. BP monitoring pre-dose, 40 min, and prior to discharge. Schedule III — misuse history is a relative caution. Response often within 24 hours in suicidality indication — bridge, not substitute, for comprehensive care.",
+    safety: "REMS program: administered in certified clinic, monitor for at least 2 hours, including respiratory monitoring with pulse oximetry, no driving until next day after restful sleep. Contraindicated: aneurysmal vascular disease, AVM, intracerebral hemorrhage history. BP monitoring pre-dose, 40 min, and prior to discharge. Schedule III — misuse history is a relative caution. Effectiveness for preventing suicide or reducing suicidal ideation or behavior has not been demonstrated. Use does not replace hospitalization when clinically warranted.",
     dosing: "TRD: 56mg day 1, then 56–84mg twice weekly ×4 weeks → weekly ×4 weeks → weekly-biweekly maintenance",
     halfLife: "7–12 hours",
-    pregnancy: "Contraindicated — fetal neurotoxicity signal in animal data",
+    pregnancy: "Not recommended during pregnancy; may cause fetal harm",
+    labelUrl: "https://www.jnjlabels.com/package-insert/product-monograph/prescribing-information/SPRAVATO-pi.pdf",
   },
   {
     id: 98, name: "Phentermine/Topiramate ER", brand: "Qsymia", class: "Sympathomimetic + Anticonvulsant (Chronic Weight Management)",
@@ -2061,7 +2053,7 @@ const LAB_PROTOCOLS = [
       }
     ],
     ddis:["Fluvoxamine — dramatically increases clozapine levels (potent CYP1A2 inhibitor; up to 5-10x increase)","Smoking / tobacco — CYP1A2 induction reduces clozapine levels significantly","Carbamazepine — AVOID (additive agranulocytosis risk)","Benzodiazepines — respiratory depression risk; avoid IM benzo with clozapine","Caffeine — mild CYP1A2 inhibitor; large changes in intake can affect levels"],
-    patientCounseling:["Blood draws are mandatory and non-negotiable — clozapine cannot be dispensed without them","Report immediately: fever, sore throat, flu-like symptoms (agranulocytosis signs)","Report: chest pain, shortness of breath, palpitations (myocarditis signs)","Report: no bowel movement >2 days (constipation can be fatal)","Do not stop smoking abruptly without telling your prescriber — levels will rise","Do not stop clozapine abruptly — rebound psychosis risk"]
+    patientCounseling:["Keep your scheduled ANC blood tests to monitor for severe neutropenia. FDA no longer requires REMS enrollment or ANC reporting before dispensing.","Report immediately: fever, sore throat, flu-like symptoms (agranulocytosis signs)","Report: chest pain, shortness of breath, palpitations (myocarditis signs)","Report: no bowel movement >2 days (constipation can be fatal)","Do not stop smoking abruptly without telling your prescriber — levels will rise","Do not stop clozapine abruptly — rebound psychosis risk"]
   },
   {
     id:"sga-metabolic", name:"SGAs — Metabolic Monitoring", category:"Atypical Antipsychotics",
@@ -2712,7 +2704,7 @@ const AUGMENTATION_DATA = [
       },
       { step:"Step 4 — Treatment-Resistant Depression (TRD)", rationale:"TRD = failure of ≥2 adequate antidepressant trials. Reassess diagnosis, bipolar exclusion, and comorbidity.",
         options:[
-          {name:"Esketamine (Spravato)",detail:"Intranasal ketamine. FDA-approved for TRD and MDD with acute suicidal ideation. REMS required. Rapid onset (hours to days).",evidence:"FDA-approved · Level A",caution:"REMS required. Monitor 2 hours post-dose. Dissociation, BP elevation during session. Sessions 2x/week x4 weeks, then weekly."},
+          {name:"Esketamine (Spravato)",detail:"Intranasal esketamine: adult TRD alone or with an oral antidepressant; depressive symptoms in adult MDD with acute suicidal ideation or behavior require an oral antidepressant. Suicide prevention has not been demonstrated.",evidence:"FDA-approved · Level A",caution:"REMS required. Monitor for at least 2 hours, including pulse oximetry; reassess BP and clinical stability before discharge. Follow indication-specific dosing."},
           {name:"ECT (Electroconvulsive Therapy)",detail:"Most effective treatment for severe TRD and psychotic depression. Response rates 60–80%.",evidence:"Level A · Highest efficacy in TRD",caution:"Requires anesthesia. Transient cognitive effects. Maintenance ECT available."},
           {name:"Reassess diagnosis",detail:"Rule out bipolar depression (missed hypomania), ADHD, SUD, thyroid disease, sleep apnea before escalating to ECT/esketamine.",evidence:"Clinical imperative",caution:"'TRD' is often undiagnosed bipolar II — review MDQ, family history, medication history."},
         ]
