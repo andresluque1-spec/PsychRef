@@ -400,7 +400,7 @@ const MEDICATIONS = [
     offLabel: ["PTSD nightmares", "Eating disorders (anorexia)", "Delirium", "OCD augmentation"],
     sideEffects: ["Weight gain (most significant)", "Metabolic syndrome", "Sedation", "Dyslipidemia", "Hyperglycemia/diabetes", "EPS (low)", "QTc prolongation (minimal)"],
     interactions: ["Fluvoxamine (increases olanzapine levels)", "Carbamazepine (decreases levels)", "Antihypertensives", "Alcohol (additive CNS depression)"],
-    safety: "Highest metabolic risk SGA. Monitor weight, glucose, lipids aggressively. Black box in dementia. IM formulation: avoid concurrent IM benzodiazepine (cardiorespiratory depression risk).",
+    safety: "Highest metabolic risk SGA. Monitor weight, glucose, lipids aggressively. Black box in dementia. IM formulation: avoid concurrent IM benzodiazepine (cardiorespiratory depression risk). For the distinct monthly subcutaneous formulation, see the Weltruza entry and its product-specific label.",
     dosing: "Schizophrenia: 10–20mg/day | Bipolar: 5–20mg/day", halfLife: "21–54 hours", pregnancy: "Category C",
   },
   {
@@ -410,7 +410,8 @@ const MEDICATIONS = [
     sideEffects: ["Agranulocytosis (BLACK BOX)", "Metabolic syndrome", "Myocarditis (BLACK BOX)", "Sialorrhea", "Seizures (dose-dependent)", "Constipation (can be fatal)", "Sedation", "Orthostasis"],
     interactions: ["Cigarette smoking (CYP1A2 induction — reduces levels)", "Fluvoxamine (increases levels dramatically)", "Cimetidine", "Carbamazepine (avoid)", "Benzodiazepines"],
     safety: "FDA removed the clozapine REMS effective June 13, 2025. ANC monitoring remains clinically important for severe neutropenia risk; follow the current product label and local protocol. Myocarditis, severe constipation, seizures, and smoking-related level changes also require careful monitoring.",
-    dosing: "Start 12.5–25mg/day; titrate slowly; target 300–600mg/day", halfLife: "12 hours", pregnancy: "Category B",
+    dosing: "Start 12.5 mg once or twice daily; titrate gradually per product labeling. Check the label for dose reductions when restarting after an interruption.", halfLife: "12 hours", pregnancy: "See current labeling for pregnancy risks, including neonatal extrapyramidal or withdrawal symptoms with third-trimester exposure.",
+    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019758Orig1s107lbl.pdf",
   },
   {
     id: 21, name: "Buspirone", brand: "Buspar", class: "Azapirone (5-HT1A partial agonist)",
@@ -1057,36 +1058,29 @@ const MEDICATIONS = [
   },
   {
     id: 95, name: "Zuranolone", brand: "Zurzuvae", class: "Neuroactive Steroid (GABA-A Positive Allosteric Modulator)",
-    fdaUses: ["Postpartum depression (first oral agent — approved 2023)"],
+    fdaUses: ["Postpartum depression in patients age 15 years and older (oral agent)"],
     offLabel: [],
     sideEffects: ["Somnolence (BOXED warning re: driving — do not drive for 12h after dose)", "Dizziness", "Sedation", "Diarrhea", "Fatigue"],
     interactions: ["CNS depressants — additive", "Strong CYP3A4 inhibitors — reduce to 30mg", "CYP3A4 inducers — avoid"],
-    safety: "14-DAY COURSE, not chronic therapy — rapid onset (days, not weeks) is the clinical point. Boxed warning: impaired driving ≥12 hours post-dose. Take in evening with fat-containing food. Effective contraception during and 1 week after (fetal harm signal). Schedule IV. Breastfeeding: low transfer reported — individualized discussion. Continue or initiate standard antidepressant for maintenance as indicated.",
-    dosing: "50mg QPM with fatty food ×14 days",
+    safety: "14-day course for postpartum depression in patients age 15 years and older; safety and effectiveness under 15 are not established. Boxed warning: do not drive or perform hazardous activities until at least 12 hours after a dose. Take prior to bedtime with fat-containing food. CNS depression (somnolence, confusion, dizziness, falls, and interference with childcare) may occur more frequently in adolescents; consider dose reduction, interruption, or discontinuation if it occurs. May be used alone or with an oral antidepressant. Use effective contraception during treatment and for 1 week after the final dose because of embryo-fetal toxicity. Schedule IV. Discuss breastfeeding risks and benefits individually.",
+    dosing: "50 mg once daily prior to bedtime with fat-containing food for 14 days; may reduce to 40 mg if CNS depressant effects occur. Use 30 mg daily with a strong CYP3A4 inhibitor, severe hepatic impairment, or eGFR <60 mL/min/1.73 m².",
     halfLife: "19–21 hours",
-    pregnancy: "Fetal harm signal — contraception required during treatment",
+    pregnancy: "May cause fetal harm — effective contraception during treatment and for 1 week after final dose",
+    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217369s004lbl.pdf",
+    labelReviewed: "2026-12-01",
   },
-  {
-    id: 96, name: "Brexanolone", brand: "Zulresso", class: "Neuroactive Steroid (GABA-A Positive Allosteric Modulator — IV)",
-    fdaUses: ["Postpartum depression"],
-    offLabel: [],
-    sideEffects: ["Excessive sedation / sudden loss of consciousness (BLACK BOX)", "Dizziness", "Dry mouth", "Flushing"],
-    interactions: ["CNS depressants — additive sedation", "Antidepressants — coadministered in trials"],
-    safety: "60-hour continuous IV infusion under REMS with continuous pulse oximetry and monitored setting — logistics limit use; zuranolone has largely superseded it clinically. Rapid response (by 60 hours) in severe PPD. A child must not be cared for solely by the patient during infusion.",
-    dosing: "60-hour IV infusion (titrated 30→90→30 mcg/kg/hr) in certified healthcare facility",
-    halfLife: "9 hours",
-    pregnancy: "For postpartum use",
-  },
+
   {
     id: 97, name: "Esketamine", brand: "Spravato", class: "NMDA Receptor Antagonist (Intranasal)",
-    fdaUses: ["Treatment-resistant depression (with oral antidepressant; monotherapy approved 2025)", "MDD with acute suicidal ideation or behavior (with oral antidepressant)"],
+    fdaUses: ["Treatment-resistant depression in adults, as monotherapy or with an oral antidepressant", "Depressive symptoms in adults with MDD and acute suicidal ideation or behavior, with an oral antidepressant"],
     offLabel: ["(Racemic IV ketamine used off-label for TRD outside REMS)"],
     sideEffects: ["Dissociation (transient, dose-day)", "Sedation", "Dizziness", "Increased blood pressure (peaks ~40 min)", "Nausea", "Bladder symptoms with chronic heavy exposure (from ketamine literature)"],
     interactions: ["CNS depressants — additive sedation", "Stimulants/MAOIs — BP elevation", "Avoid food 2h / liquids 30 min before (nausea)"],
-    safety: "REMS program: administered in certified clinic, observed 2 hours, no driving until next day after restful sleep. Contraindicated: aneurysmal vascular disease, AVM, intracerebral hemorrhage history. BP monitoring pre-dose, 40 min, and prior to discharge. Schedule III — misuse history is a relative caution. Response often within 24 hours in suicidality indication — bridge, not substitute, for comprehensive care.",
+    safety: "REMS program: administered in certified clinic, monitor for at least 2 hours, including respiratory monitoring with pulse oximetry, no driving until next day after restful sleep. Contraindicated: aneurysmal vascular disease, AVM, intracerebral hemorrhage history. BP monitoring pre-dose, 40 min, and prior to discharge. Schedule III — misuse history is a relative caution. Effectiveness for preventing suicide or reducing suicidal ideation or behavior has not been demonstrated. Use does not replace hospitalization when clinically warranted.",
     dosing: "TRD: 56mg day 1, then 56–84mg twice weekly ×4 weeks → weekly ×4 weeks → weekly-biweekly maintenance",
     halfLife: "7–12 hours",
-    pregnancy: "Contraindicated — fetal neurotoxicity signal in animal data",
+    pregnancy: "Not recommended during pregnancy; may cause fetal harm",
+    labelUrl: "https://www.jnjlabels.com/package-insert/product-monograph/prescribing-information/SPRAVATO-pi.pdf",
   },
   {
     id: 98, name: "Phentermine/Topiramate ER", brand: "Qsymia", class: "Sympathomimetic + Anticonvulsant (Chronic Weight Management)",
@@ -1142,13 +1136,41 @@ const MEDICATIONS = [
     offLabel: [],
     sideEffects: ["Headache", "Decreased appetite", "Insomnia", "Nausea", "Dry mouth", "Diarrhea", "Rash (pediatric patients)"],
     interactions: ["MAOIs, including linezolid or IV methylene blue — contraindicated during use and for 14 days after stopping MAOI", "Other serotonergic drugs — serotonin syndrome risk", "Other CNS stimulants — additive cardiovascular effects", "CYP1A2 substrates — monitor for adverse effects", "Alcohol — avoid at dosing and for at least 2 hours afterward"],
-    safety: "FDA approved July 2026; manufacturer reports DEA scheduling pending and not commercially available as of October 1, 2026. Boxed warnings: suicidal ideation and behaviors in pediatric patients and abuse, misuse, and addiction. Before use, assess cardiac disease, blood pressure/heart rate, misuse risk, manic risk, and tics. Monitor blood pressure/heart rate, mood and suicidality in pediatric patients, and growth. Avoid in serious cardiac disease; contraindicated with MAOIs and pheochromocytoma. Recheck current scheduling and availability before prescribing.",
+    safety: "Schedule III effective October 30, 2026, under the DEA interim final rule. Boxed warnings: suicidal ideation and behaviors in pediatric patients and abuse, misuse, and addiction. Before use, assess cardiac disease, blood pressure/heart rate, misuse risk, manic risk, and tics. Monitor blood pressure/heart rate, mood and suicidality in pediatric patients, and growth. Avoid in serious cardiac disease; contraindicated with MAOIs and pheochromocytoma. Confirm local pharmacy stock before prescribing.",
     dosing: "Morning, once daily, with or without food. Adults: 210 mg starting dose; may increase to 280 mg daily. Ages 13–17: 280 mg daily. Ages 6–12: weight-based dosing per label (20 to <35 kg: 140 mg; 35–50 kg: 210 mg; >50 kg: 280 mg).",
     halfLife: "5.2 hours (mean)",
     pregnancy: "See current FDA pregnancy and lactation labeling",
-    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218145s000lbl.pdf",
-    labelReviewed: "2026-10-01",
-    availabilityNote: "DEA scheduling pending; not commercially available as of October 1, 2026 (manufacturer).",
+    labelUrl: "https://www.otsuka-us.com/media/static/Simtriyo-PI.pdf",
+    labelReviewed: "2026-12-01",
+    handoutUnavailable: true,
+  },
+  {
+    id: 103, name: "Olanzapine ER injection", brand: "Weltruza", class: "Atypical Antipsychotic (SGA) — long-acting injection",
+    fdaUses: ["Schizophrenia in adults"],
+    offLabel: [],
+    sideEffects: ["Weight gain", "Somnolence", "Headache", "Constipation", "Injection-site reactions"],
+    interactions: ["Strong CYP1A2 or glucuronyl-transferase inducers — may reduce olanzapine exposure", "Strong CYP1A2 inhibitors — may increase exposure; consider lower dose", "Centrally acting drugs or alcohol — may increase orthostatic hypotension", "Anticholinergic drugs — increased risk of severe gastrointestinal hypomotility", "Antihypertensives — may increase hypotension"],
+    safety: "FDA approved October 8, 2026. Boxed warning: increased mortality in elderly patients with dementia-related psychosis; not approved for that use. Establish oral olanzapine tolerability before starting. Administer subcutaneously in the abdomen by a healthcare professional only; do not substitute intramuscular Zyprexa Relprevv procedures or dosing. Post-injection delirium/sedation syndrome (PDSS) was not reported in Weltruza premarketing trials, but its risk remains unknown; assess overdose-like symptoms. Monitor weight, fasting glucose, and lipids at baseline and periodically; also assess orthostasis, abnormal movements, and constipation.",
+    dosing: "Once monthly subcutaneous abdominal injection. Conversion from established oral olanzapine: 10 mg/day → 318 mg monthly; 15 mg/day → 425 mg monthly; 20 mg/day → 531 mg monthly. Give the first injection the day after the last oral dose; no loading dose or oral supplementation is required. See label for missed-dose timing and preparation.",
+    halfLife: "Median apparent half-life 46.5 days after subcutaneous injection",
+    pregnancy: "See current FDA pregnancy and lactation labeling",
+    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/219007Orig1s000lbl.pdf",
+    labelReviewed: "2026-11-01",
+    handoutUnavailable: true,
+  },
+  {
+    id: 104, name: "Dexmedetomidine sublingual film", brand: "Igalmi", class: "Alpha-2 Adrenergic Receptor Agonist",
+    fdaUses: ["Acute agitation associated with schizophrenia, schizoaffective disorder, or bipolar I or II disorder in adults"],
+    offLabel: [],
+    sideEffects: ["Somnolence", "Dizziness", "Dry mouth", "Oral paresthesia or hypoesthesia", "Hypotension", "Orthostatic hypotension"],
+    interactions: ["QT-prolonging drugs — avoid concomitant use", "Sedatives, hypnotics, or opioids — avoid concomitant use in unsupervised settings because of additive CNS depression"],
+    safety: "FDA supplement approved November 13, 2026, adding schizoaffective disorder and a 120 mcg formulation for unsupervised/outpatient use. Treats acute agitation, not the underlying disorder or prevention; chronic daily use has not been studied. Before treatment assess heart rate, blood pressure including orthostatic readings, syncope/fall risk, and QT risk; monitor for hypotension, orthostasis, bradycardia, syncope, and falls. Avoid in hypotension, advanced heart block, severe ventricular dysfunction, or a history of syncope. No driving or hazardous activity for at least 8 hours after dosing. Unsupervised use is not recommended at age 65 or older or with any hepatic impairment. Use the setting-specific film and instructions.",
+    dosing: "Unsupervised setting: 120 mcg sublingually or buccally once for agitation; if agitation recurs, one additional 120 mcg dose may be given after at least 12 hours (maximum one dose per 12 hours). Healthcare-supervised dosing varies by agitation severity, age, and hepatic function; see FDA label. Do not chew or swallow the film.",
+    halfLife: "Approximately 2–3 hours (see FDA label)",
+    pregnancy: "See current FDA pregnancy and lactation labeling",
+    labelUrl: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215390s003lbl.pdf",
+    labelReviewed: "2026-12-01",
+    handoutUnavailable: true,
   },
 ];
 
@@ -1523,7 +1545,7 @@ function MedCard({ med, onClose }) {
             {med.availabilityNote&&<div style={{color:"var(--ink-fbbf24)",fontSize:"0.78rem",marginTop:"6px"}}>{med.availabilityNote}</div>}
           </div>
           <div style={{display:"flex",gap:"8px"}}>
-            {!med.availabilityNote&&<button onClick={()=>printHandoutWindow(buildMedHandout(med))}
+            {!med.availabilityNote&&!med.handoutUnavailable&&<button onClick={()=>printHandoutWindow(buildMedHandout(med))}
               style={{background:"#22c55e",border:"none",color:"var(--ink-06210f)",borderRadius:"8px",padding:"8px 14px",cursor:"pointer",fontSize:"0.875rem",fontWeight:700,whiteSpace:"nowrap"}}>
               🖨 Print Patient Handout
             </button>}
@@ -2031,7 +2053,7 @@ const LAB_PROTOCOLS = [
       }
     ],
     ddis:["Fluvoxamine — dramatically increases clozapine levels (potent CYP1A2 inhibitor; up to 5-10x increase)","Smoking / tobacco — CYP1A2 induction reduces clozapine levels significantly","Carbamazepine — AVOID (additive agranulocytosis risk)","Benzodiazepines — respiratory depression risk; avoid IM benzo with clozapine","Caffeine — mild CYP1A2 inhibitor; large changes in intake can affect levels"],
-    patientCounseling:["Blood draws are mandatory and non-negotiable — clozapine cannot be dispensed without them","Report immediately: fever, sore throat, flu-like symptoms (agranulocytosis signs)","Report: chest pain, shortness of breath, palpitations (myocarditis signs)","Report: no bowel movement >2 days (constipation can be fatal)","Do not stop smoking abruptly without telling your prescriber — levels will rise","Do not stop clozapine abruptly — rebound psychosis risk"]
+    patientCounseling:["Keep your scheduled ANC blood tests to monitor for severe neutropenia. FDA no longer requires REMS enrollment or ANC reporting before dispensing.","Report immediately: fever, sore throat, flu-like symptoms (agranulocytosis signs)","Report: chest pain, shortness of breath, palpitations (myocarditis signs)","Report: no bowel movement >2 days (constipation can be fatal)","Do not stop smoking abruptly without telling your prescriber — levels will rise","Do not stop clozapine abruptly — rebound psychosis risk"]
   },
   {
     id:"sga-metabolic", name:"SGAs — Metabolic Monitoring", category:"Atypical Antipsychotics",
@@ -2682,7 +2704,7 @@ const AUGMENTATION_DATA = [
       },
       { step:"Step 4 — Treatment-Resistant Depression (TRD)", rationale:"TRD = failure of ≥2 adequate antidepressant trials. Reassess diagnosis, bipolar exclusion, and comorbidity.",
         options:[
-          {name:"Esketamine (Spravato)",detail:"Intranasal ketamine. FDA-approved for TRD and MDD with acute suicidal ideation. REMS required. Rapid onset (hours to days).",evidence:"FDA-approved · Level A",caution:"REMS required. Monitor 2 hours post-dose. Dissociation, BP elevation during session. Sessions 2x/week x4 weeks, then weekly."},
+          {name:"Esketamine (Spravato)",detail:"Intranasal esketamine: adult TRD alone or with an oral antidepressant; depressive symptoms in adult MDD with acute suicidal ideation or behavior require an oral antidepressant. Suicide prevention has not been demonstrated.",evidence:"FDA-approved · Level A",caution:"REMS required. Monitor for at least 2 hours, including pulse oximetry; reassess BP and clinical stability before discharge. Follow indication-specific dosing."},
           {name:"ECT (Electroconvulsive Therapy)",detail:"Most effective treatment for severe TRD and psychotic depression. Response rates 60–80%.",evidence:"Level A · Highest efficacy in TRD",caution:"Requires anesthesia. Transient cognitive effects. Maintenance ECT available."},
           {name:"Reassess diagnosis",detail:"Rule out bipolar depression (missed hypomania), ADHD, SUD, thyroid disease, sleep apnea before escalating to ECT/esketamine.",evidence:"Clinical imperative",caution:"'TRD' is often undiagnosed bipolar II — review MDQ, family history, medication history."},
         ]
@@ -4236,7 +4258,7 @@ function buildMedHandout(med) {
   };
 }
 
-const MED_HANDOUTS = MEDICATIONS.filter(m=>!m.availabilityNote).map(buildMedHandout);
+const MED_HANDOUTS = MEDICATIONS.filter(m=>!m.availabilityNote&&!m.handoutUnavailable).map(buildMedHandout);
 const ALL_HANDOUTS = [...HANDOUTS, ...MED_HANDOUTS];
 
 // ─── INTERACTION CHECKER — RISK-TAG HEURISTICS ────────────────────────────────
